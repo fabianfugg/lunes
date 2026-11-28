@@ -7,3 +7,6 @@
 - [x] Cada cuenta recibe su propio negocio con copia de demo; La Espiga sin dueño.
 - [x] Acciones del servidor comprueban sesión y propiedad.
 - [x] El agente solo opera con una sesión de demo válida de ese negocio.
+- [x] Diagnosticar logs de registro y login y comprobar el trigger sin crear cuentas.
+- [x] Mostrar errores de acceso específicos sin debilitar controles.
+- [x] Verificar pruebas y compilación sin publicar.

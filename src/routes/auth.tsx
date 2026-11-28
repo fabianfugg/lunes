@@ -5,9 +5,26 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
+import { authErrorMessage } from "@/lib/auth-errors";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({ meta: [{ title: "Entrar · Lunes" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [
+      { title: "Entrar · Lunes" },
+      {
+        name: "description",
+        content: "Entra o crea tu cuenta para gestionar tu negocio en Lunes.",
+      },
+      { property: "og:title", content: "Entrar · Lunes" },
+      {
+        property: "og:description",
+        content: "Entra o crea tu cuenta para gestionar tu negocio en Lunes.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: AuthPage,
 });
 
@@ -17,9 +34,11 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    setErrorMessage("");
     setBusy(true);
     try {
       if (mode === "in") {
@@ -36,10 +55,8 @@ function AuthPage() {
         toast.success("Revisa tu correo para confirmar tu cuenta.");
         setMode("in");
       }
-    } catch {
-      toast.error(
-        mode === "in" ? "Correo o contraseña incorrectos." : "No se pudo crear tu cuenta.",
-      );
+    } catch (error) {
+      setErrorMessage(authErrorMessage(error));
     } finally {
       setBusy(false);
     }
@@ -68,6 +85,7 @@ function AuthPage() {
             required
             placeholder="Correo"
             aria-label="Correo"
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -77,9 +95,15 @@ function AuthPage() {
             minLength={6}
             placeholder="Contraseña"
             aria-label="Contraseña"
+            autoComplete={mode === "in" ? "current-password" : "new-password"}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
+          {errorMessage && (
+            <p role="alert" className="text-sm text-destructive">
+              {errorMessage}
+            </p>
+          )}
           <Button type="submit" disabled={busy}>
             {mode === "in" ? "Entrar" : "Crear cuenta"}
           </Button>
@@ -87,13 +111,18 @@ function AuthPage() {
         <Button variant="outline" className="mt-3 w-full" onClick={() => void google()}>
           Continuar con Google
         </Button>
-        <button
+        <Button
           type="button"
+          variant="ghost"
           className="mt-6 w-full text-center text-xs text-muted-foreground"
-          onClick={() => setMode(mode === "in" ? "up" : "in")}
+          disabled={busy}
+          onClick={() => {
+            setErrorMessage("");
+            setMode(mode === "in" ? "up" : "in");
+          }}
         >
           {mode === "in" ? "¿No tienes cuenta? Créala" : "¿Ya tienes cuenta? Entra"}
-        </button>
+        </Button>
       </div>
     </div>
   );

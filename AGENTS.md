@@ -35,3 +35,4 @@ use the editor.
 - Every new account gets its own empty business (DB trigger); the demo business stays unowned and is never auto-assigned. Why: demo data must not leak to any account.
 - Keep generation and launch as empty functions until explicitly implemented; the demo must never send messages or create campaigns from those buttons.
 - Persist menu storage paths rather than signed URLs; private image access is renewed when the page opens.
+- Classify Auth failures in the browser-safe auth-errors module before displaying them; never label transport, confirmation, rate-limit, or internal failures as invalid credentials. Why: preserve actionable diagnostics without exposing raw service errors.
