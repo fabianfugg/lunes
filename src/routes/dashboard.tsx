@@ -104,6 +104,16 @@ function DashboardPage() {
                   <div className="text-right">
                     <p className="text-sm font-bold">{money(o.total)}</p>
                     <span className="mt-1 block text-[10px] text-success">{o.status}</span>
+                    {o.payment_link && (
+                      <a
+                        href={o.payment_link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-1 block text-[10px] font-bold text-primary underline"
+                      >
+                        Link de pago
+                      </a>
+                    )}
                   </div>
                 </div>
               ))

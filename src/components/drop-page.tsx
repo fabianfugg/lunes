@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import {
   Sparkles,
@@ -14,7 +15,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { lunesQuery } from "@/lib/lunes-query";
-import { money, generateDrop, launchDrop } from "@/lib/lunes-rules";
+import { money } from "@/lib/lunes-rules";
+import { generateDropFn, launchDropFn } from "@/lib/lunes-actions.functions";
+import { TalkToLunes } from "./talk-to-lunes";
 import bakery from "@/assets/panaderia.jpg";
 import { LunesShell } from "./lunes-shell";
 import { toast } from "sonner";
@@ -23,16 +26,27 @@ export function DropPage() {
   const [expanded, setExpanded] = useState(false);
   const targets = expanded ? data.targets : data.targets.slice(0, 3);
   const [pending, setPending] = useState(false);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const action = async (kind: "generate" | "launch") => {
     setPending(true);
     try {
-      if (kind === "generate") await generateDrop();
-      else await launchDrop();
-      toast("Esta acción estará disponible próximamente. No se ha enviado ningún mensaje.");
+      if (kind === "generate") {
+        toast("Lunes está preparando el drop de la semana…");
+        await generateDropFn();
+        toast.success("¡Tu drop está listo!");
+      } else if (data.drop) {
+        await launchDropFn({ data: { dropId: data.drop.id } });
+        toast.success("¡Drop lanzado! Lunes ya está vendiendo 🚀");
+      }
+      await queryClient.invalidateQueries({ queryKey: lunesQuery.queryKey });
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Algo salió mal, intenta de nuevo.");
     } finally {
       setPending(false);
     }
   };
+  const launched = data.drop?.status === "lanzado";
   return (
     <LunesShell>
       <div className="heading-row flex items-center justify-between gap-5">
@@ -82,7 +96,7 @@ export function DropPage() {
                 month: "long",
               })
             : "Esta semana"}{" "}
-          · Borrador de ejemplo
+          · {launched ? "Lanzado" : "Borrador"}
         </span>
       </div>
       <div className="drop-grid">
@@ -217,12 +231,21 @@ export function DropPage() {
           variant="launch"
           size="launch"
           className="w-full max-w-lg"
-          disabled={pending || !data.drop}
+          disabled={pending || !data.drop || launched}
           onClick={() => void action("launch")}
         >
-          Aprobar y lanzar 🚀
+          {launched ? "Drop lanzado ✓" : pending ? "Lanzando…" : "Aprobar y lanzar 🚀"}
           <ArrowUpRight className="ml-auto" />
         </Button>
+        {launched && data.drop && (
+          <>
+            <TalkToLunes dropId={data.drop.id} />
+            <Button variant="ghost" className="mt-3 text-xs" onClick={() => void navigate({ to: "/dashboard" })}>
+              Ver ventas en vivo
+              <ArrowRight />
+            </Button>
+          </>
+        )}
         <p className="footer-note">
           <ShieldCheck size={13} />
           Nada se envía sin tu aprobación.
