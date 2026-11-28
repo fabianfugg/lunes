@@ -10,63 +10,119 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ClientesRouteImport } from './routes/clientes'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as MiNegocioRouteImport } from './routes/mi-negocio'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedClientesRouteImport } from './routes/_authenticated/clientes'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedDropRouteImport } from './routes/_authenticated/drop'
+import { Route as AuthenticatedMiNegocioRouteImport } from './routes/_authenticated/mi-negocio'
+import { Route as ApiAgentToolRouteImport } from './routes/api/agent.$tool'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ClientesRoute = ClientesRouteImport.update({
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedClientesRoute = AuthenticatedClientesRouteImport.update({
   id: '/clientes',
   path: '/clientes',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const DashboardRoute = DashboardRouteImport.update({
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const MiNegocioRoute = MiNegocioRouteImport.update({
+const AuthenticatedDropRoute = AuthenticatedDropRouteImport.update({
+  id: '/drop',
+  path: '/drop',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMiNegocioRoute = AuthenticatedMiNegocioRouteImport.update({
   id: '/mi-negocio',
   path: '/mi-negocio',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiAgentToolRoute = ApiAgentToolRouteImport.update({
+  id: '/api/agent/$tool',
+  path: '/api/agent/$tool',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/clientes': typeof ClientesRoute
-  '/dashboard': typeof DashboardRoute
-  '/mi-negocio': typeof MiNegocioRoute
+  '/auth': typeof AuthRoute
+  '/clientes': typeof AuthenticatedClientesRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/drop': typeof AuthenticatedDropRoute
+  '/mi-negocio': typeof AuthenticatedMiNegocioRoute
+  '/api/agent/$tool': typeof ApiAgentToolRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/clientes': typeof ClientesRoute
-  '/dashboard': typeof DashboardRoute
-  '/mi-negocio': typeof MiNegocioRoute
+  '/auth': typeof AuthRoute
+  '/clientes': typeof AuthenticatedClientesRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/drop': typeof AuthenticatedDropRoute
+  '/mi-negocio': typeof AuthenticatedMiNegocioRoute
+  '/api/agent/$tool': typeof ApiAgentToolRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/clientes': typeof ClientesRoute
-  '/dashboard': typeof DashboardRoute
-  '/mi-negocio': typeof MiNegocioRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/clientes': typeof AuthenticatedClientesRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/drop': typeof AuthenticatedDropRoute
+  '/_authenticated/mi-negocio': typeof AuthenticatedMiNegocioRoute
+  '/api/agent/$tool': typeof ApiAgentToolRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/clientes' | '/dashboard' | '/mi-negocio'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/clientes'
+    | '/dashboard'
+    | '/drop'
+    | '/mi-negocio'
+    | '/api/agent/$tool'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/clientes' | '/dashboard' | '/mi-negocio'
-  id: '__root__' | '/' | '/clientes' | '/dashboard' | '/mi-negocio'
+  to:
+    | '/'
+    | '/auth'
+    | '/clientes'
+    | '/dashboard'
+    | '/drop'
+    | '/mi-negocio'
+    | '/api/agent/$tool'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/clientes'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/drop'
+    | '/_authenticated/mi-negocio'
+    | '/api/agent/$tool'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ClientesRoute: typeof ClientesRoute
-  DashboardRoute: typeof DashboardRoute
-  MiNegocioRoute: typeof MiNegocioRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ApiAgentToolRoute: typeof ApiAgentToolRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -78,35 +134,80 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/clientes': {
-      id: '/clientes'
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/clientes': {
+      id: '/_authenticated/clientes'
       path: '/clientes'
       fullPath: '/clientes'
-      preLoaderRoute: typeof ClientesRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedClientesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/dashboard': {
-      id: '/dashboard'
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/mi-negocio': {
-      id: '/mi-negocio'
+    '/_authenticated/drop': {
+      id: '/_authenticated/drop'
+      path: '/drop'
+      fullPath: '/drop'
+      preLoaderRoute: typeof AuthenticatedDropRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mi-negocio': {
+      id: '/_authenticated/mi-negocio'
       path: '/mi-negocio'
       fullPath: '/mi-negocio'
-      preLoaderRoute: typeof MiNegocioRouteImport
+      preLoaderRoute: typeof AuthenticatedMiNegocioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/agent/$tool': {
+      id: '/api/agent/$tool'
+      path: '/api/agent/$tool'
+      fullPath: '/api/agent/$tool'
+      preLoaderRoute: typeof ApiAgentToolRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedClientesRoute: typeof AuthenticatedClientesRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedDropRoute: typeof AuthenticatedDropRoute
+  AuthenticatedMiNegocioRoute: typeof AuthenticatedMiNegocioRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedClientesRoute: AuthenticatedClientesRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedDropRoute: AuthenticatedDropRoute,
+  AuthenticatedMiNegocioRoute: AuthenticatedMiNegocioRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ClientesRoute: ClientesRoute,
-  DashboardRoute: DashboardRoute,
-  MiNegocioRoute: MiNegocioRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ApiAgentToolRoute: ApiAgentToolRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

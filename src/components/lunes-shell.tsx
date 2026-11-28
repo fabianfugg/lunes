@@ -1,5 +1,5 @@
 import { useState, useEffect, type ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Store,
@@ -12,6 +12,7 @@ import {
   ArrowUpRight,
   CircleHelp,
   Coffee,
+  LogOut,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -19,13 +20,20 @@ import { toast } from "sonner";
 const nav = [
   { name: "Mi negocio", to: "/mi-negocio", icon: Store },
   { name: "Clientes", to: "/clientes", icon: Users },
-  { name: "Drop de la semana", to: "/", icon: Sparkles },
+  { name: "Drop de la semana", to: "/drop", icon: Sparkles },
   { name: "Dashboard", to: "/dashboard", icon: ChartNoAxesCombined },
 ] as const;
 export function LunesShell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  async function signOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    await navigate({ to: "/auth", replace: true });
+  }
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const refresh = () => {
@@ -96,7 +104,7 @@ export function LunesShell({ children }: { children: ReactNode }) {
   return (
     <div className={`app-shell ${collapsed ? "collapsed" : ""}`}>
       <aside className="app-sidebar">
-        <Link to="/" className="brand" aria-label="Lunes">
+        <Link to="/drop" className="brand" aria-label="Lunes">
           <span className="brand-symbol">✳</span>
           <span className="sidebar-text">
             lunes<span className="text-primary">.</span>
@@ -181,7 +189,15 @@ export function LunesShell({ children }: { children: ReactNode }) {
             >
               <CircleHelp />
             </Button>
-            <div className="avatar h-8 w-8 text-[10px]">LE</div>
+            <Button
+              size="icon"
+              variant="ghost"
+              title="Salir"
+              aria-label="Salir"
+              onClick={() => void signOut()}
+            >
+              <LogOut />
+            </Button>
           </div>
         </header>
         <main className="page-body">{children}</main>

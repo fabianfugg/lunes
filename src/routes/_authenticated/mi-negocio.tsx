@@ -20,7 +20,7 @@ import { lunesQuery, pageHead } from "@/lib/lunes-query";
 import { money } from "@/lib/lunes-rules";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
-export const Route = createFileRoute("/mi-negocio")({
+export const Route = createFileRoute("/_authenticated/mi-negocio")({
   head: () => pageHead("Mi negocio", "Configura tu negocio, menú y productos en Lunes."),
   loader: ({ context }) => context.queryClient.ensureQueryData(lunesQuery),
   component: BusinessPage,

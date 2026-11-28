@@ -1,12 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { lunesQuery, pageHead } from "@/lib/lunes-query";
-import { DropPage } from "@/components/drop-page";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+
 export const Route = createFileRoute("/")({
-  head: () =>
-    pageHead(
-      "Drop de la semana",
-      "Tu oferta semanal y mensajes personalizados con super intelligence para que tus clientes vuelvan.",
-    ),
-  loader: ({ context }) => context.queryClient.ensureQueryData(lunesQuery),
-  component: DropPage,
+  beforeLoad: () => {
+    throw redirect({ to: "/drop" });
+  },
 });

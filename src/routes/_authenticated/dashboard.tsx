@@ -13,7 +13,7 @@ import { motion } from "framer-motion";
 import { lunesQuery, pageHead } from "@/lib/lunes-query";
 import { weeklyMetrics, money } from "@/lib/lunes-rules";
 import { LunesShell } from "@/components/lunes-shell";
-export const Route = createFileRoute("/dashboard")({
+export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () =>
     pageHead(
       "Dashboard",

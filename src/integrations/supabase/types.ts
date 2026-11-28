@@ -21,6 +21,7 @@ export type Database = {
           id: string
           menu_url: string | null
           name: string
+          owner_id: string | null
           phone: string | null
           tone: string | null
         }
@@ -30,6 +31,7 @@ export type Database = {
           id?: string
           menu_url?: string | null
           name?: string
+          owner_id?: string | null
           phone?: string | null
           tone?: string | null
         }
@@ -39,6 +41,7 @@ export type Database = {
           id?: string
           menu_url?: string | null
           name?: string
+          owner_id?: string | null
           phone?: string | null
           tone?: string | null
         }

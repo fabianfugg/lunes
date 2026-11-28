@@ -6,7 +6,11 @@ type Message = { role: "system" | "user"; content: string | Part[] };
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 
-export async function askJSON<T>(system: string, user: string | Part[], model?: string): Promise<T> {
+export async function askJSON<T>(
+  system: string,
+  user: string | Part[],
+  model?: string,
+): Promise<T> {
   const key = process.env["LOVABLE_API_KEY"];
   if (!key) throw new Error("Falta LOVABLE_API_KEY. Activa los modelos en Lovable Cloud.");
   const messages: Message[] = [
@@ -32,7 +36,8 @@ export async function askJSON<T>(system: string, user: string | Part[], model?: 
     try {
       return JSON.parse(match ? match[0] : text) as T;
     } catch {
-      if (attempt === 1) throw new Error("Lunes no pudo generar una respuesta válida. Intenta de nuevo.");
+      if (attempt === 1)
+        throw new Error("Lunes no pudo generar una respuesta válida. Intenta de nuevo.");
     }
   }
   throw new Error("Sin respuesta.");

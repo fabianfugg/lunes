@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Use a shared shell and leaf content routes with a shared loader-backed Query snapshot; this keeps the single-business demo consistent across screens.
-- Read public demo data through a publishable server-function client and mutate through the browser RLS client; permissive access is intentional only for this demo.
+- Every business has an owner account; reads go through requireSupabaseAuth server functions and writes through the browser RLS client, all scoped to the owner's business. Why: closes the open demo access.
+- App pages live under src/routes/_authenticated/ (drop at /drop, / redirects there); sign-in is /auth. Why: one managed gate.
+- The first account to sign up claims the unowned demo business; later accounts get an empty one (DB trigger). Why: keeps the demo data usable.
 - Keep generation and launch as empty functions until explicitly implemented; the demo must never send messages or create campaigns from those buttons.
 - Persist menu storage paths rather than signed URLs; private image access is renewed when the page opens.

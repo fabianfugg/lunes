@@ -10,7 +10,7 @@ import { lunesQuery, pageHead } from "@/lib/lunes-query";
 import { parseCustomers } from "@/lib/lunes-rules";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
-export const Route = createFileRoute("/clientes")({
+export const Route = createFileRoute("/_authenticated/clientes")({
   head: () => pageHead("Clientes", "Conoce a tus clientes y reúne tus contactos en Lunes."),
   loader: ({ context }) => context.queryClient.ensureQueryData(lunesQuery),
   component: CustomersPage,
