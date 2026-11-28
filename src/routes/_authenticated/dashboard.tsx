@@ -14,6 +14,7 @@ import { motion } from "framer-motion";
 import { lunesQuery, pageHead } from "@/lib/lunes-query";
 import { weeklyMetrics, money } from "@/lib/lunes-rules";
 import { LunesShell } from "@/components/lunes-shell";
+import { NewOrderCelebration } from "@/components/new-order-celebration";
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () =>
     pageHead(
@@ -44,6 +45,7 @@ function DashboardPage() {
   ];
   return (
     <LunesShell>
+      <NewOrderCelebration orders={data.orders} customers={data.customers} />
       <div className="heading-row flex items-center justify-between">
         <div>
           <p className="eyebrow mb-3">CADA PEDIDO CUENTA</p>
