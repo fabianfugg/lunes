@@ -1,23 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { lunesQuery, pageHead } from "@/lib/lunes-query";
+import { DropPage } from "@/components/drop-page";
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () =>
+    pageHead(
+      "Drop de la semana",
+      "Tu oferta semanal y mensajes personalizados con super intelligence para que tus clientes vuelvan.",
+    ),
+  loader: ({ context }) => context.queryClient.ensureQueryData(lunesQuery),
+  component: DropPage,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

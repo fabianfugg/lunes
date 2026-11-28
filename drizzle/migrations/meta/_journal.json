@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795897506958,
+      "tag": "0000_create_lunes_demo",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795897577955,
+      "tag": "0001_menu_and_demo_drop",
+      "breakpoints": true
+    }
+  ]
+}

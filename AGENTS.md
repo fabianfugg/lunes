@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Use a shared shell and leaf content routes with a shared loader-backed Query snapshot; this keeps the single-business demo consistent across screens.
+- Read public demo data through a publishable server-function client and mutate through the browser RLS client; permissive access is intentional only for this demo.
+- Keep generation and launch as empty functions until explicitly implemented; the demo must never send messages or create campaigns from those buttons.
+- Persist menu storage paths rather than signed URLs; private image access is renewed when the page opens.
