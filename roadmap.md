@@ -10,3 +10,7 @@
 - [x] Diagnosticar logs de registro y login y comprobar el trigger sin crear cuentas.
 - [x] Mostrar errores de acceso específicos sin debilitar controles.
 - [x] Verificar pruebas y compilación sin publicar.
+- [ ] Diagnosticar con evidencia el pedido de voz que no llega al dashboard.
+- [ ] Corregir webhooks, variables de llamada o sincronización sin debilitar RLS.
+- [ ] Probar de extremo a extremo con una sesión y un pedido ficticio identificado.
+- [ ] Ejecutar pruebas y compilación; dejar la publicación al usuario.
