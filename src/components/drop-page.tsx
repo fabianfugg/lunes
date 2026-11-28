@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { lunesQuery } from "@/lib/lunes-query";
 import { money } from "@/lib/lunes-rules";
 import { generateDropFn, launchDropFn } from "@/lib/lunes-actions.functions";
+import { OfferEconomicsCard } from "./offer-economics-card";
 import { ShareOfferCard } from "./share-offer-card";
 import { TalkToLunes } from "./talk-to-lunes";
 import bakery from "@/assets/panaderia.jpg";
@@ -214,6 +215,9 @@ export function DropPage() {
           )}
         </section>
       </div>
+      {data.drop && (
+        <OfferEconomicsCard key={data.drop.id} publishedPrice={Number(data.drop.price ?? 0)} />
+      )}
       <div className="mt-7 flex flex-col items-center border-t pt-7">
         <div className="mb-5 flex flex-wrap items-center justify-center gap-5 text-[11px] text-muted-foreground">
           <span className="flex items-center gap-1.5">

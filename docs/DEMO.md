@@ -50,3 +50,13 @@ Son datos ficticios para mostrar funcionalidad. No representan costos, márgenes
 ## Después del hackathon
 
 Conseguir autorización de una PyME, cargar su catálogo y precios confirmados, acordar cómo recibirá los pedidos y definir una forma de contacto para coordinar entrega. El recorrido actual no pide teléfono al visitante. No usarlo para prometer entregas a domicilio sin resolver ese contacto.
+
+## Momento diferenciador: protege tu ganancia (20 segundos)
+
+Antes de compartir el QR, mostrar el simulador privado en la página de la oferta y pulsar “Cargar ejemplo ficticio”. Aclarar que esas cifras son ilustrativas: $149 de precio, $90 de costo por combo, $500 de meta y margen mínimo de 30%.
+
+Mostrar $59 de contribución por pedido, margen aproximado de 39.6%, nueve pedidos para la meta y piso de precio de $128.58. Al simular precio $119.20, el margen cae por debajo del 30% y harían falta 18 pedidos para superar $500. La comparación toma como base el precio publicado actual; si es distinto de $149, revisar sus números antes del ensayo.
+
+Frase: “Vender más no garantiza que te quede más. Lunes te ayuda a revisar la oferta antes de compartirla. Los costos los pone el dueño; el cálculo no cambia el precio real.”
+
+El ejemplo no se guarda y no se comparte con el cliente. No mostrarlo como una ganancia real. Para mantener el pitch en tres minutos, sustituir 20 segundos del recorrido explicativo por esta comparación.

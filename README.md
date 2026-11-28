@@ -69,3 +69,9 @@ Estado comprobado: 30 pruebas pasan, tipos y build correctos, lint con cero erro
 - [Planeación original](https://github.com/fabianfugg/SIFORPYMESABFF/blob/main/docs/PLAN.md)
 
 La planeación original incluía telefonía y SMS. El roadmap de este repo refleja la decisión actual de usar conversación web sin presupuesto de telefonía.
+
+## Diferenciador: Lunes protege tu ganancia
+
+En la página privada de la oferta, el dueño puede simular precio, costo por combo, gastos extra de campaña, meta de contribución y margen mínimo. Lunes calcula cuánto queda por pedido, el margen sobre el precio, el piso de precio para ese margen y los pedidos necesarios para alcanzar la meta. Permite comparar el precio publicado con descuentos del 10% y 20%.
+
+Los costos no se inventan. El botón de ejemplo identifica sus cifras como ficticias. La simulación se mantiene solo mientras esa página está abierta, no se envía al agente ni a la página pública y no modifica el precio del QR o de los pedidos. Los resultados son estimaciones antes de impuestos y costos omitidos, no promesas de ventas ni utilidad neta. No requiere créditos adicionales para hacer los cálculos.

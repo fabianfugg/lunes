@@ -52,3 +52,11 @@ El cliente solo ve su oferta y su confirmación. El dashboard y los datos del ne
 - **¿Cómo cuidan los datos?** El negocio requiere sesión, sus datos se separan por propietario y el enlace público tiene alcance y vencimiento. Cada visitante recibe una sesión nueva; no ve clientes ni pedidos ajenos.
 - **¿Es gratis para siempre?** No lo afirmamos. El demo usa el saldo disponible; el servicio de voz y la operación pueden tener costos.
 - **¿Ya aumentó la recompra?** Todavía no la hemos medido con un negocio real.
+
+## Actualización: nuestro diferenciador
+
+Integrar esta frase en la propuesta: “Lunes no solo te ayuda a vender: antes de compartir la oferta, te muestra cuánto te queda por pedido y cuántos pedidos necesitas para tu meta, con los costos que captura el dueño.”
+
+Durante la demo, dedicar 20 segundos al simulador privado: cargar ejemplo ficticio $149/$90, mostrar $59 por pedido y nueve pedidos para una meta de $500. Comparar con un precio menor y señalar cómo sube el número necesario de pedidos. Reducir la explicación del recorrido para conservar los tres minutos.
+
+En la diapositiva 4, añadir: “Protege tu margen antes de publicar · costos del dueño · cálculos verificables”. Si preguntan por autonomía, aclarar que es un simulador de decisión: no cambia ni bloquea por sí solo el precio publicado. Sus cifras no equivalen a utilidad neta ni garantizan ventas.
