@@ -26,3 +26,11 @@
 
 - [ ] Probar una llamada telefónica real tras conectar número y Secrets.
 - [ ] Reducir deuda de lint y revisar acceso a URLs del importador de menú.
+
+## Recorrido sin telefonía
+- [x] Enlace público firmado de oferta aprobada, QR local y compartir manualmente por WhatsApp.
+- [x] Página de cliente sin login, sin datos privados ni acceso al dashboard.
+- [x] Sesión nueva por visitante, recibo privado, vencimiento y cierre de oferta.
+- [x] Ocultar telefonía saliente del recorrido y mantener conversación web.
+- [ ] Validar el recorrido completo de enlace público en el despliegue con un visitante sin sesión.
+- [ ] Revisar saldo de voz de ElevenLabs antes de la demo y grabar respaldo.

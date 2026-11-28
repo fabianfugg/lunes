@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { lunesQuery } from "@/lib/lunes-query";
 import { money } from "@/lib/lunes-rules";
 import { generateDropFn, launchDropFn } from "@/lib/lunes-actions.functions";
-import { OutboundCallCard } from "./outbound-call-card";
+import { ShareOfferCard } from "./share-offer-card";
 import { TalkToLunes } from "./talk-to-lunes";
 import bakery from "@/assets/panaderia.jpg";
 import { LunesShell } from "./lunes-shell";
@@ -48,6 +48,7 @@ export function DropPage() {
     }
   };
   const launched = data.drop?.status === "lanzado";
+  const closed = data.drop?.status === "cerrado";
   return (
     <LunesShell>
       <div className="heading-row flex items-center justify-between gap-5">
@@ -232,15 +233,21 @@ export function DropPage() {
           variant="launch"
           size="launch"
           className="w-full max-w-lg"
-          disabled={pending || !data.drop || launched}
+          disabled={pending || !data.drop || launched || closed}
           onClick={() => void action("launch")}
         >
-          {launched ? "Drop lanzado ✓" : pending ? "Lanzando…" : "Aprobar y lanzar 🚀"}
+          {closed
+            ? "Oferta cerrada"
+            : launched
+              ? "Drop lanzado ✓"
+              : pending
+                ? "Lanzando…"
+                : "Aprobar y lanzar 🚀"}
           <ArrowUpRight className="ml-auto" />
         </Button>
         {launched && data.drop && (
           <>
-            <OutboundCallCard targets={data.targets} customers={data.customers} />
+            <ShareOfferCard dropId={data.drop.id} />
             <TalkToLunes dropId={data.drop.id} />
             <Button
               variant="ghost"

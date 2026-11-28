@@ -126,11 +126,12 @@ export const launchDropFn = createServerFn({ method: "POST" })
     const business = await firstBusiness(context.userId);
     const { data: own } = await s
       .from("drops")
-      .select("id")
+      .select("id,status")
       .eq("id", data.dropId)
       .eq("business_id", business.id)
       .maybeSingle();
     if (!own) throw new Error("No encontramos ese drop.");
+    if (own.status === "cerrado") throw new Error("Esta oferta está cerrada. Genera una nueva.");
     await s.from("drops").update({ status: "lanzado" }).eq("id", data.dropId);
     await s.from("drop_targets").update({ call_status: "lista" }).eq("drop_id", data.dropId);
     return { ok: true };

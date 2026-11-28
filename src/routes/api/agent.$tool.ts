@@ -1,3 +1,4 @@
+import { publicSessionActive } from "@/lib/public-offer.server";
 // Webhooks para las herramientas del agente de voz de ElevenLabs.
 // POST /api/agent/get_customer | get_catalog | create_order | call_ended
 // Header obligatorio: x-agent-secret = AGENT_TOOLS_SECRET (secret en Lovable).
@@ -44,7 +45,21 @@ export const Route = createFileRoute("/api/agent/$tool")({
           return json({ error: "no autorizado" }, 401);
 
         const { supabaseAdmin: s } = await import("@/integrations/supabase/client.server");
-        const body = (await request.json().catch(() => ({}))) as any;
+        const body = (await request.json().catch(() => ({}))) as {
+          customer_id?: unknown;
+          drop_id?: unknown;
+          items?: Item[];
+          delivery?: unknown;
+          notes?: unknown;
+          conversation_id?: unknown;
+          outcome?: string;
+          data?: {
+            conversation_id?: unknown;
+            conversation_initiation_client_data?: {
+              dynamic_variables?: { customer_id?: unknown; drop_id?: unknown };
+            };
+          };
+        };
         const vars = body?.data?.conversation_initiation_client_data?.dynamic_variables ?? {};
         const customerId = body?.customer_id ?? vars.customer_id;
         const dropId = body?.drop_id ?? vars.drop_id;
@@ -60,7 +75,11 @@ export const Route = createFileRoute("/api/agent/$tool")({
         // Sesión de demo válida: el cliente tiene un mensaje en ese drop y ambos son del mismo negocio.
         const [{ data: c }, { data: drop }, { data: target }] = await Promise.all([
           s.from("customers").select("*").eq("id", customerId).maybeSingle(),
-          s.from("drops").select("id,business_id,title,price").eq("id", dropId).maybeSingle(),
+          s
+            .from("drops")
+            .select("id,business_id,title,price,status")
+            .eq("id", dropId)
+            .maybeSingle(),
           s
             .from("drop_targets")
             .select("id,outcome")
@@ -70,6 +89,9 @@ export const Route = createFileRoute("/api/agent/$tool")({
         ]);
         if (!c || !drop || !target || c.business_id !== drop.business_id)
           return json({ error: "sesión de demo inválida" }, 403);
+        const isPublic = c.notes?.startsWith("public-session:") ?? false;
+        if (isPublic && (!publicSessionActive(c.notes) || drop.status !== "lanzado"))
+          return json({ error: "La sesión venció o la oferta se cerró." }, 403);
         const businessId = c.business_id;
 
         try {
@@ -85,7 +107,7 @@ export const Route = createFileRoute("/api/agent/$tool")({
               return json({
                 name: c.name,
                 last_purchase: c.last_purchase,
-                notes: c.notes,
+                notes: isPublic ? "Cliente nuevo desde oferta pública" : c.notes,
                 previous_orders: orders ?? [],
               });
             }
@@ -100,6 +122,33 @@ export const Route = createFileRoute("/api/agent/$tool")({
             }
 
             case "create_order": {
+              if (isPublic) {
+                const { data: existing } = await s
+                  .from("orders")
+                  .select("total")
+                  .eq("customer_id", c.id)
+                  .eq("drop_id", drop.id)
+                  .limit(1)
+                  .maybeSingle();
+                if (existing)
+                  return json({
+                    ok: true,
+                    total: existing.total,
+                    message: "Tu pedido ya quedó registrado.",
+                  });
+                const { data: reserved } = await s
+                  .from("drop_targets")
+                  .update({ outcome: "registrando" })
+                  .eq("id", target.id)
+                  .is("outcome", null)
+                  .select("id")
+                  .maybeSingle();
+                if (!reserved)
+                  return json(
+                    { ok: false, error: "El pedido está siendo registrado. No lo repitas." },
+                    409,
+                  );
+              }
               const { data: catalog } = await s
                 .from("products")
                 .select("name,price")
@@ -147,13 +196,15 @@ export const Route = createFileRoute("/api/agent/$tool")({
                   items: [...items, ...extra],
                   total,
                   status: "pendiente",
-                  channel: "Llamada",
+                  channel: isPublic ? "Voz web" : "Llamada",
                 })
                 .select()
                 .single();
               if (error || !order) throw error ?? new Error("no se creó el pedido");
 
-              const link = await paymentLink(drop.title ?? `Pedido de ${c.name}`, total, order.id);
+              const link = isPublic
+                ? null
+                : await paymentLink(drop.title ?? `Pedido de ${c.name}`, total, order.id);
               if (link)
                 await s
                   .from("orders")
@@ -167,14 +218,16 @@ export const Route = createFileRoute("/api/agent/$tool")({
               return json({
                 ok: true,
                 total,
-                message: "Pedido creado. El link de pago aparece en pantalla.",
+                message: isPublic
+                  ? "Pedido registrado. El negocio coordinará el pago y la entrega contigo."
+                  : "Pedido creado.",
               });
             }
 
             case "call_ended": {
               const conversationId = body.conversation_id ?? body.data?.conversation_id;
-              const outcome = ["vendido", "sin_venta", "interesado"].includes(body.outcome)
-                ? body.outcome
+              const outcome = ["vendido", "sin_venta", "interesado"].includes(body.outcome ?? "")
+                ? (body.outcome ?? "sin_venta")
                 : "sin_venta";
               await s
                 .from("drop_targets")

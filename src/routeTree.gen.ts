@@ -16,6 +16,7 @@ import { Route as AuthenticatedClientesRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedDropRouteImport } from './routes/_authenticated/drop'
 import { Route as AuthenticatedMiNegocioRouteImport } from './routes/_authenticated/mi-negocio'
+import { Route as OfertaTokenRouteImport } from './routes/oferta.$token'
 import { Route as ApiAgentToolRouteImport } from './routes/api/agent.$tool'
 
 const IndexRoute = IndexRouteImport.update({
@@ -52,6 +53,11 @@ const AuthenticatedMiNegocioRoute = AuthenticatedMiNegocioRouteImport.update({
   path: '/mi-negocio',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const OfertaTokenRoute = OfertaTokenRouteImport.update({
+  id: '/oferta/$token',
+  path: '/oferta/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAgentToolRoute = ApiAgentToolRouteImport.update({
   id: '/api/agent/$tool',
   path: '/api/agent/$tool',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/drop': typeof AuthenticatedDropRoute
   '/mi-negocio': typeof AuthenticatedMiNegocioRoute
+  '/oferta/$token': typeof OfertaTokenRoute
   '/api/agent/$tool': typeof ApiAgentToolRoute
 }
 export interface FileRoutesByTo {
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/drop': typeof AuthenticatedDropRoute
   '/mi-negocio': typeof AuthenticatedMiNegocioRoute
+  '/oferta/$token': typeof OfertaTokenRoute
   '/api/agent/$tool': typeof ApiAgentToolRoute
 }
 export interface FileRoutesById {
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/drop': typeof AuthenticatedDropRoute
   '/_authenticated/mi-negocio': typeof AuthenticatedMiNegocioRoute
+  '/oferta/$token': typeof OfertaTokenRoute
   '/api/agent/$tool': typeof ApiAgentToolRoute
 }
 export interface FileRouteTypes {
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/drop'
     | '/mi-negocio'
+    | '/oferta/$token'
     | '/api/agent/$tool'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/drop'
     | '/mi-negocio'
+    | '/oferta/$token'
     | '/api/agent/$tool'
   id:
     | '__root__'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/drop'
     | '/_authenticated/mi-negocio'
+    | '/oferta/$token'
     | '/api/agent/$tool'
   fileRoutesById: FileRoutesById
 }
@@ -122,6 +134,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  OfertaTokenRoute: typeof OfertaTokenRoute
   ApiAgentToolRoute: typeof ApiAgentToolRoute
 }
 
@@ -176,6 +189,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMiNegocioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/oferta/$token': {
+      id: '/oferta/$token'
+      path: '/oferta/$token'
+      fullPath: '/oferta/$token'
+      preLoaderRoute: typeof OfertaTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/agent/$tool': {
       id: '/api/agent/$tool'
       path: '/api/agent/$tool'
@@ -207,6 +227,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  OfertaTokenRoute: OfertaTokenRoute,
   ApiAgentToolRoute: ApiAgentToolRoute,
 }
 export const routeTree = rootRouteImport

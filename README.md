@@ -7,9 +7,10 @@ Proyecto del hackathon **SI FOR PYMES** para ayudar a una tienda a convertir cli
 ## Estado real
 
 - Implementados: acceso por cuenta, datos separados por negocio, catálogo, clientes, generación de oferta, conversación en navegador y pedidos en dashboard.
-- Llamada individual: código integrado con selección de cliente, autorización explícita, validación de teléfono y reserva contra duplicados. Requiere configurar telefonía antes de una prueba real.
+- Recorrido actual: oferta pública compartida manualmente por enlace/QR, conversación por voz o texto y pedido registrado.
+- Telefonía saliente: código previo conservado, oculto en la interfaz y fuera del alcance actual.
 - Aprobar y lanzar solo aprueba la oferta; no envía SMS ni inicia campañas masivas.
-- Pendientes: número Twilio asociado al agente, prueba telefónica real, SMS y comprobación completa del pago en modo prueba.
+- Pendientes: validación del enlace público en el despliegue y comprobación completa del pago en modo prueba. Telefonía y SMS quedan fuera del recorrido sin presupuesto.
 
 ## Arquitectura
 
@@ -39,3 +40,11 @@ La auditoría inicial encontró deuda de lint: 393 errores y 6 advertencias, may
 ## Planeación
 
 La planeación original está en https://github.com/fabianfugg/SIFORPYMESABFF/blob/main/docs/PLAN.md. El estado de implementación se mantiene en `roadmap.md`. Para la entrega: demo desplegada, recorrido reproducible y video de respaldo.
+
+## Oferta pública sin telefonía
+
+El dueño puede crear un enlace y QR desde una oferta aprobada. Comparte el enlace manualmente por WhatsApp; no se mandan mensajes automáticamente. Los visitantes ven solamente nombre del negocio, oferta y precio, sin cuenta ni acceso al dashboard. Pueden conversar por voz o texto y ver la confirmación de su propio pedido.
+
+Los enlaces se firman en el servidor usando una derivación de `AGENT_TOOLS_SECRET`, vencen en siete días y se desactivan cerrando la oferta. Las sesiones de visitante duran 30 minutos y crean clientes nuevos sin historial previo. Hay hasta 30 sesiones de prueba por oferta, reservadas con claves únicas en la base de datos. La voz consume el saldo disponible de ElevenLabs; el enlace y QR no eliminan ese límite. No hay llamadas telefónicas ni integración de Twilio en este recorrido.
+
+El QR se genera dentro de la app. Los recibos requieren su propio token de sesión, no el enlace de la oferta. Para detener conversaciones y enlaces, usar “Cerrar oferta y desactivar enlaces”; generar una oferta nueva para volver a compartir.

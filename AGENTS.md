@@ -36,3 +36,5 @@ use the editor.
 - Generation creates the offer. Launch approves it without sending messages. Individual outbound calls require an authenticated owner, explicit customer consent, valid configuration and an atomic reservation; never trigger bulk campaigns from launch.
 - Persist menu storage paths rather than signed URLs; private image access is renewed when the page opens.
 - Classify Auth failures in the browser-safe auth-errors module before displaying them; never label transport, confirmation, rate-limit, or internal failures as invalid credentials. Why: preserve actionable diagnostics without exposing raw service errors.
+
+- Public offer access is limited to signed, expiring capabilities for approved drops. Never return customer lists, owner data or dashboard snapshots to anonymous visitors. Public guests always get fresh customer records; close the offer to revoke links. Do not expose signing secrets or use external QR services.
