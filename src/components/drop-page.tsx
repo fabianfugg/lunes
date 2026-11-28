@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Sparkles,
   ArrowUpRight,
@@ -20,11 +20,11 @@ import { generateDropFn, launchDropFn } from "@/lib/lunes-actions.functions";
 import { OfferEconomicsCard } from "./offer-economics-card";
 import { ShareOfferCard } from "./share-offer-card";
 import { TalkToLunes } from "./talk-to-lunes";
-import bakery from "@/assets/panaderia.jpg";
 import { LunesShell } from "./lunes-shell";
 import { toast } from "sonner";
 export function DropPage() {
   const { data } = useSuspenseQuery(lunesQuery);
+  const reduce = useReducedMotion();
   const [expanded, setExpanded] = useState(false);
   const targets = expanded ? data.targets : data.targets.slice(0, 3);
   const [pending, setPending] = useState(false);
@@ -55,13 +55,13 @@ export function DropPage() {
       <div className="heading-row flex items-center justify-between gap-5">
         <div>
           <div className="mb-3 flex items-center gap-2 text-xs font-medium text-primary">
-            <Sparkles size={14} /> UNA NUEVA SEMANA, NUEVAS VENTAS
+            <Sparkles size={14} /> TU OFERTA, PASO A PASO
           </div>
           <h1 className="page-heading">
-            Drop de la semana<span className="text-primary">.</span>
+            Tu próxima oferta<span className="text-primary">.</span>
           </h1>
           <p className="text-sm text-muted-foreground">
-            Un buen motivo para que tus clientes vuelvan.
+            Revisa la oferta, calcula tu margen y comparte el enlace.
           </p>
         </div>
         <Button
@@ -71,7 +71,7 @@ export function DropPage() {
           onClick={() => void action("generate")}
         >
           <Sparkles />
-          Generar drop
+          Preparar otra oferta
           <RefreshCw className="ml-2 size-3" />
         </Button>
       </div>
@@ -85,11 +85,11 @@ export function DropPage() {
           </div>
           <span className="step-line" />
           <div className="step step-current">
-            <span className="step-number">2</span>Revisa tu drop
+            <span className="step-number">2</span>Revisa tu oferta
           </div>
           <span className="step-line" />
           <div className="step">
-            <span className="step-number">3</span>A vender
+            <span className="step-number">3</span>Comparte
           </div>
         </div>
         <span className="text-[11px] text-muted-foreground">
@@ -99,7 +99,7 @@ export function DropPage() {
                 month: "long",
               })
             : "Esta semana"}{" "}
-          · {launched ? "Lanzado" : "Borrador"}
+          · {closed ? "Cerrada" : launched ? "Aprobada" : "Borrador"}
         </span>
       </div>
       <div className="drop-grid">
@@ -107,25 +107,23 @@ export function DropPage() {
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-sm font-bold">Tu oferta de la semana</h2>
             <span className="rounded-full bg-accent px-3 py-1 text-[10px] font-medium text-primary">
-              Lista para revisar
+              {closed ? "Cerrada" : launched ? "Aprobada" : "Por revisar"}
             </span>
           </div>
           <motion.article
             className="panel"
-            initial={{ opacity: 0, y: 14 }}
+            initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: reduce ? 0 : 0.25 }}
           >
-            <div className="relative">
-              <img
-                src={bakery}
-                alt="Caja de conchas artesanales y café de olla"
-                width={1200}
-                height={800}
-                className="drop-photo"
-              />
-              <span className="absolute bottom-4 left-5 rounded-full bg-card px-3 py-1.5 text-[10px] font-bold">
-                EL COMBO DE LA SEMANA <span className="ml-1 text-primary">✳</span>
+            <div className="offer-kicker">
+              <span>OFERTA SEMANAL</span>
+              <span>
+                {launched
+                  ? "Lista para compartir"
+                  : closed
+                    ? "Oferta cerrada"
+                    : "Revisión del dueño"}
               </span>
             </div>
             <div className="offer-body">
@@ -145,7 +143,7 @@ export function DropPage() {
                 </div>
                 <span className="flex items-center gap-1.5 pb-2 text-[10px] font-medium text-success">
                   <Check size={13} />
-                  Un combo irresistible
+                  Precio de tu oferta
                 </span>
               </div>
             </div>
@@ -153,7 +151,7 @@ export function DropPage() {
           <div className="insight">
             <div className="flex items-center gap-2 text-xs font-bold">
               <Lightbulb size={16} className="text-primary" />
-              El ojo de Lunes
+              Por qué esta oferta
             </div>
             <p className="mt-2 text-xs leading-6 text-muted-foreground">
               {data.drop?.insight ?? "Una nueva oportunidad para tu negocio."}
@@ -162,7 +160,7 @@ export function DropPage() {
         </div>
         <section>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-bold">Un mensaje para cada cliente</h2>
+            <h2 className="text-sm font-bold">Mensajes preparados</h2>
             <span className="text-xs text-muted-foreground">{data.targets.length} clientes</span>
           </div>
           <div className="space-y-3">
@@ -172,9 +170,9 @@ export function DropPage() {
                 <motion.article
                   key={t.id}
                   className="message-card"
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={reduce ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.07 }}
+                  transition={{ duration: reduce ? 0 : 0.2, delay: reduce ? 0 : i * 0.04 }}
                 >
                   <div className="flex items-center gap-3">
                     <div className="avatar">
