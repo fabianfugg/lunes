@@ -442,3 +442,83 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Owner workspace: quieter surfaces and an editorial hierarchy. Public offer
+   styles stay separate; these rules do not affect the widget or data flows. */
+.owner-workspace {
+  --primary: oklch(0.55 0.17 39);
+  --accent: oklch(0.96 0.018 55);
+  --shadow-soft: none;
+  --muted-foreground: oklch(0.46 0.012 65);
+}
+.owner-workspace .app-sidebar {
+  background: var(--background);
+}
+.owner-workspace .brand {
+  font-size: 32px;
+  letter-spacing: -0.05em;
+}
+.owner-workspace .brand-symbol {
+  font-size: 32px;
+}
+.owner-workspace .page-topbar {
+  height: 68px;
+  background: var(--background);
+}
+.owner-workspace .page-heading {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+.owner-workspace .panel {
+  box-shadow: none;
+  border-radius: 12px;
+}
+.owner-workspace .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.owner-workspace .message-card {
+  box-shadow: none;
+  border-radius: 10px;
+}
+.owner-workspace .message-bubble {
+  border-radius: 8px;
+  background: var(--secondary);
+}
+.owner-workspace .offer-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 24px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  color: var(--muted-foreground);
+}
+.owner-workspace .offer-title {
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+.owner-workspace .insight {
+  background: transparent;
+  border-radius: 0;
+  border: 0;
+  border-left: 2px solid var(--primary);
+  padding: 4px 0 4px 16px;
+}
+.owner-workspace .kpi-number {
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .owner-workspace .heading-row {
+    flex-wrap: wrap;
+  }
+  .owner-workspace .offer-kicker {
+    padding: 16px 20px;
+  }
+}

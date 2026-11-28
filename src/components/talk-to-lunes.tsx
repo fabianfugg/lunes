@@ -39,9 +39,9 @@ export function TalkToLunes({ dropId }: { dropId: string }) {
 
   return (
     <div className="panel mt-6 w-full max-w-lg p-6 text-center">
-      <h3 className="font-display text-xl font-extrabold">📞 Habla con Lunes</h3>
+      <h3 className="font-display text-xl font-extrabold">Prueba la conversación</h3>
       <p className="mt-2 text-xs text-muted-foreground">
-        Escribe tu nombre y Lunes te ofrece el drop de la semana como si fueras cliente.
+        Usa un nombre de prueba para revisar cómo Lunes presenta tu oferta.
       </p>
       {!vars ? (
         <div className="mt-4 flex gap-2">

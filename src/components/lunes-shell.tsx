@@ -102,7 +102,7 @@ export function LunesShell({ children }: { children: ReactNode }) {
   const title = nav.find((n) => n.to === path)?.name ?? "Drop de la semana";
   const cached = queryClient.getQueryData<{ business: { name: string } }>(["lunes"]);
   return (
-    <div className={`app-shell ${collapsed ? "collapsed" : ""}`}>
+    <div className={`app-shell owner-workspace ${collapsed ? "collapsed" : ""}`}>
       <aside className="app-sidebar">
         <Link to="/drop" className="brand" aria-label="Lunes">
           <span className="brand-symbol">✳</span>
@@ -139,9 +139,9 @@ export function LunesShell({ children }: { children: ReactNode }) {
           <div className="sidebar-text mb-6 border-b pb-6 text-xs text-muted-foreground">
             <div className="flex items-center gap-2 text-foreground">
               <span className="size-2 rounded-full bg-success" />
-              Todo listo para crecer
+              Espacio del negocio
             </div>
-            <p className="mt-2">Una gran semana empieza aquí.</p>
+            <p className="mt-2">Oferta, margen y pedidos en un solo lugar.</p>
           </div>
           <div className="business-card flex items-center gap-3 rounded-xl bg-secondary p-3">
             <div className="avatar">
@@ -202,8 +202,7 @@ export function LunesShell({ children }: { children: ReactNode }) {
         </header>
         <main className="page-body">{children}</main>
         <footer className="px-8 pb-8 text-center text-[10px] text-muted-foreground">
-          Hecho para los negocios que hacen nuestro día. <span className="text-primary">✳</span>{" "}
-          Lunes
+          Lunes · Tu semana de ventas <span className="text-primary">✳</span> Lunes
         </footer>
       </div>
     </div>

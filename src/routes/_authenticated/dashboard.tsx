@@ -10,10 +10,11 @@ import {
   Activity,
   ArrowUpRight,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { lunesQuery, pageHead } from "@/lib/lunes-query";
 import { weeklyMetrics, money } from "@/lib/lunes-rules";
 import { LunesShell } from "@/components/lunes-shell";
+import { NewOrderCelebration } from "@/components/new-order-celebration";
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () =>
     pageHead(
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 function DashboardPage() {
   const { data } = useSuspenseQuery(lunesQuery);
+  const reduce = useReducedMotion();
   const metrics = weeklyMetrics(data.orders, data.customers, data.targets);
   const kpis = [
     { label: "Valor de pedidos", value: money(metrics.sales), suffix: "MXN", icon: Banknote },
@@ -44,14 +46,15 @@ function DashboardPage() {
   ];
   return (
     <LunesShell>
+      <NewOrderCelebration orders={data.orders} customers={data.customers} />
       <div className="heading-row flex items-center justify-between">
         <div>
-          <p className="eyebrow mb-3">CADA PEDIDO CUENTA</p>
+          <p className="eyebrow mb-3">ACTIVIDAD DEL NEGOCIO</p>
           <h1 className="page-heading">
-            Tu semana, en números<span className="text-primary">.</span>
+            Tus pedidos, al día<span className="text-primary">.</span>
           </h1>
           <p className="text-sm text-muted-foreground">
-            Así va tu negocio. Lo bueno apenas empieza.
+            Revisa los pedidos registrados y el estado de cada conversación.
           </p>
         </div>
         <span className="flex items-center gap-2 rounded-full bg-success-soft px-3 py-2 text-xs text-success">
@@ -66,7 +69,7 @@ function DashboardPage() {
             key={k.label}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.06 }}
+            transition={{ duration: reduce ? 0 : 0.2, delay: reduce ? 0 : i * 0.04 }}
           >
             <div className="flex items-center justify-between">
               <span className="text-xs text-muted-foreground">{k.label}</span>
@@ -84,7 +87,7 @@ function DashboardPage() {
         <section>
           <h2 className="mb-4 flex items-center gap-2 text-base font-bold">
             <ShoppingBag size={18} className="text-primary" />
-            Últimos pedidos
+            Pedidos recientes
           </h2>
           <div className="panel">
             {data.orders.length ? (
@@ -133,7 +136,7 @@ function DashboardPage() {
         <section>
           <h2 className="mb-4 flex items-center gap-2 text-base font-bold">
             <Activity size={18} className="text-primary" />
-            Conversaciones en vivo
+            Estado de conversaciones
           </h2>
           <div className="panel">
             {data.targets.length ? (
