@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { lunesQuery } from "@/lib/lunes-query";
 import { money } from "@/lib/lunes-rules";
 import { generateDropFn, launchDropFn } from "@/lib/lunes-actions.functions";
+import { OutboundCallCard } from "./outbound-call-card";
 import { TalkToLunes } from "./talk-to-lunes";
 import bakery from "@/assets/panaderia.jpg";
 import { LunesShell } from "./lunes-shell";
@@ -37,7 +38,7 @@ export function DropPage() {
         toast.success("¡Tu drop está listo!");
       } else if (data.drop) {
         await launchDropFn({ data: { dropId: data.drop.id } });
-        toast.success("¡Drop lanzado! Lunes ya está vendiendo 🚀");
+        toast.success("Oferta aprobada. Puedes iniciar una conversación o una llamada individual.");
       }
       await queryClient.invalidateQueries({ queryKey: lunesQuery.queryKey });
     } catch (e) {
@@ -239,8 +240,13 @@ export function DropPage() {
         </Button>
         {launched && data.drop && (
           <>
+            <OutboundCallCard targets={data.targets} customers={data.customers} />
             <TalkToLunes dropId={data.drop.id} />
-            <Button variant="ghost" className="mt-3 text-xs" onClick={() => void navigate({ to: "/dashboard" })}>
+            <Button
+              variant="ghost"
+              className="mt-3 text-xs"
+              onClick={() => void navigate({ to: "/dashboard" })}
+            >
               Ver ventas en vivo
               <ArrowRight />
             </Button>

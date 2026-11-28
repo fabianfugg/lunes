@@ -1,3 +1,4 @@
+import { callStatusLabel } from "@/lib/outbound-call";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import {
@@ -143,9 +144,15 @@ function DashboardPage() {
                     </span>
                     <span className="flex items-center gap-2">
                       <Phone size={14} />
-                      Llamada: {t.call_status ?? "pendiente"}
+                      Llamada: {callStatusLabel(t.call_status)}
                     </span>
                   </div>
+                  {t.call_error && <p className="mt-3 text-xs text-destructive">{t.call_error}</p>}
+                  {t.conversation_id && (
+                    <p className="mt-2 break-all text-xs text-muted-foreground">
+                      Conversación: {t.conversation_id}
+                    </p>
+                  )}
                   {t.outcome && <p className="mt-3 text-xs text-success">{t.outcome}</p>}
                 </div>
               ))

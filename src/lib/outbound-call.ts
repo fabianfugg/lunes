@@ -30,7 +30,12 @@ export function getOutboundCallConfigStatus(env: OutboundCallEnv): OutboundCallC
 /** Acepta E.164, diez dígitos mexicanos o doce dígitos con prefijo 52. */
 export function normalizeE164Phone(raw: string | null | undefined): string | null {
   const value = raw?.trim() ?? "";
-  if (!value || /[^+\d\s().-]/.test(value) || (value.includes("+") && !value.startsWith("+"))) {
+  if (
+    (value.match(/\+/g)?.length ?? 0) > 1 ||
+    !value ||
+    /[^+\d\s().-]/.test(value) ||
+    (value.includes("+") && !value.startsWith("+"))
+  ) {
     return null;
   }
   const digits = value.replace(/\D/g, "");

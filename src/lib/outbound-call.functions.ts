@@ -2,15 +2,13 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import {
   RESERVABLE_CALL_STATUSES,
+  assertOutboundCallRelations,
   getOutboundCallConfigStatus,
   normalizeE164Phone,
   validateOutboundCallInput,
   type OutboundCallContext,
 } from "./outbound-call";
-import {
-  executeReservedOutboundCall,
-  requestElevenLabsOutboundCall,
-} from "./outbound-call.server";
+import { executeReservedOutboundCall, requestElevenLabsOutboundCall } from "./outbound-call.server";
 
 export const getOutboundCallConfigFn = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -59,6 +57,7 @@ export const startOutboundCallFn = createServerFn({ method: "POST" })
     if (businessError || !business) throw new Error("No tienes acceso a este negocio.");
 
     const callContext: OutboundCallContext = { target, drop, customer, business };
+    assertOutboundCallRelations(callContext);
     const toNumber = normalizeE164Phone(customer.phone);
     if (!toNumber) {
       throw new Error("El cliente necesita un teléfono válido en formato E.164 o de diez dígitos.");

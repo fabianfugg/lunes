@@ -11,16 +11,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  getOutboundCallConfigFn,
-  startOutboundCallFn,
-} from "@/lib/outbound-call.functions";
+import { getOutboundCallConfigFn, startOutboundCallFn } from "@/lib/outbound-call.functions";
 import { lunesQuery } from "@/lib/lunes-query";
-import {
-  callStatusLabel,
-  canReserveCallStatus,
-  normalizeE164Phone,
-} from "@/lib/outbound-call";
+import { callStatusLabel, canReserveCallStatus, normalizeE164Phone } from "@/lib/outbound-call";
 import type { Tables } from "@/integrations/supabase/types";
 
 type Target = Tables<"drop_targets">;
@@ -96,15 +89,17 @@ export function OutboundCallCard({
         <Phone className="text-primary" size={22} />
       </div>
 
-      {config?.missing.length ? (
+      {config?.missingRequired.length ? (
         <div className="mt-5 rounded-xl border bg-accent p-4 text-xs leading-6 text-muted-foreground">
           <p className="flex items-center gap-2 font-bold text-foreground">
             <TriangleAlert size={15} className="text-primary" />
             Llamada saliente bloqueada por configuración
           </p>
-          <p className="mt-1">Falta configurar: {config.missing.join(", ")}.</p>
+          <p className="mt-1">Falta configurar: {config.missingRequired.join(", ")}.</p>
           {config.usingDefaultAgent && (
-            <p>El agente predeterminado ya está definido; los demás datos siguen siendo necesarios.</p>
+            <p>
+              El agente predeterminado ya está definido; los demás datos siguen siendo necesarios.
+            </p>
           )}
           <p>La voz en el navegador sigue disponible abajo.</p>
         </div>
@@ -117,6 +112,7 @@ export function OutboundCallCard({
             value={targetId}
             onValueChange={(value) => {
               setTargetId(value);
+              setConsentConfirmed(false);
               setError("");
               setConversationId(null);
             }}
@@ -141,13 +137,15 @@ export function OutboundCallCard({
         <Button
           variant="launch"
           className="h-11"
-          disabled={
-            pending || !selected || !consentConfirmed || !config?.canCall || !reservable
-          }
+          disabled={pending || !selected || !consentConfirmed || !config?.canCall || !reservable}
           onClick={() => void startCall()}
         >
           <Phone />
-          {pending ? "Iniciando llamada…" : selected ? `Llamar a ${selected.customer.name}` : "Llamar"}
+          {pending
+            ? "Iniciando llamada…"
+            : selected
+              ? `Llamar a ${selected.customer.name}`
+              : "Llamar"}
         </Button>
       </div>
 
@@ -166,8 +164,8 @@ export function OutboundCallCard({
 
       {selected && !reservable && (
         <p className="mt-4 text-xs text-muted-foreground">
-          Estado actual: {callStatusLabel(selected.target.call_status)}. Para evitar duplicados, este
-          contacto no admite otra llamada ahora.
+          Estado actual: {callStatusLabel(selected.target.call_status)}. Para evitar duplicados,
+          este contacto no admite otra llamada ahora.
         </p>
       )}
       {error && (

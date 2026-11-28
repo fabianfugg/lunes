@@ -1,5 +1,6 @@
 import {
   DEFAULT_ELEVENLABS_AGENT_ID,
+  assertOutboundCallRelations,
   getOutboundCallConfigStatus,
   outboundDynamicVariables,
   type OutboundCallContext,
@@ -71,10 +72,10 @@ export async function requestElevenLabsOutboundCall(options: {
 
   const responseText = await response.text();
   if (!response.ok) {
-    console.error(`ElevenLabs outbound call failed [${response.status}]: ${responseText.slice(0, 1000)}`);
+    console.error(`ElevenLabs outbound call failed [${response.status}]`);
     throw new OutboundProviderError(
       `ElevenLabs rechazó la llamada (HTTP ${response.status}). No se marcó como iniciada.`,
-      false,
+      response.status >= 500,
       response.status,
     );
   }
@@ -89,7 +90,7 @@ export async function requestElevenLabsOutboundCall(options: {
       response.status,
     );
   }
-  if (payload.success === false) {
+  if (payload.success !== true) {
     throw new OutboundProviderError(
       "ElevenLabs no inició la llamada. Revisa la configuración telefónica.",
       false,
@@ -121,6 +122,7 @@ export async function executeReservedOutboundCall(options: {
   if (!config.canCall) {
     throw new Error(`Falta configurar: ${config.missingRequired.join(", ")}.`);
   }
+  assertOutboundCallRelations(options.context);
   await options.reserve(new Date().toISOString());
   try {
     const result = await options.requestCall();

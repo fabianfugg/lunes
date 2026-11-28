@@ -33,6 +33,6 @@ use the editor.
 - Every business has an owner account; reads go through requireSupabaseAuth server functions and writes through the browser RLS client, all scoped to the owner's business. Why: closes the open demo access.
 - App pages live under src/routes/_authenticated/ (drop at /drop, / redirects there); sign-in is /auth. Why: one managed gate.
 - Every new account gets its own empty business (DB trigger); the demo business stays unowned and is never auto-assigned. Why: demo data must not leak to any account.
-- Keep generation and launch as empty functions until explicitly implemented; the demo must never send messages or create campaigns from those buttons.
+- Generation creates the offer. Launch approves it without sending messages. Individual outbound calls require an authenticated owner, explicit customer consent, valid configuration and an atomic reservation; never trigger bulk campaigns from launch.
 - Persist menu storage paths rather than signed URLs; private image access is renewed when the page opens.
 - Classify Auth failures in the browser-safe auth-errors module before displaying them; never label transport, confirmation, rate-limit, or internal failures as invalid credentials. Why: preserve actionable diagnostics without exposing raw service errors.

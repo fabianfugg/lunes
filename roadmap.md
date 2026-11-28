@@ -16,10 +16,13 @@
 - [x] Probar de extremo a extremo con una sesión y pedidos ficticios identificados.
 - [x] Confirmar también con la prueba real del usuario: Prueba técnica, combo de $149 y llamada vendida.
 - [x] Ejecutar pruebas y revisar compilación; el usuario controla la publicación.
-- [ ] Añadir llamada saliente individual desde Drop con consentimiento y teléfono E.164.
-- [ ] Proteger configuración, propiedad y reserva atómica; registrar resultado sin simular ventas.
-- [ ] Mostrar estados, errores y conversation_id en Dashboard sin afectar voz de navegador.
-- [ ] Cubrir aislamiento, validaciones, duplicados y proveedor simulado con pruebas.
-- [ ] Actualizar README, roadmap y AGENTS; verificar build y tests sin publicar.
+- [x] Añadir llamada saliente individual desde Drop con consentimiento y teléfono E.164.
+- [x] Proteger configuración, propiedad y reserva atómica; registrar resultado sin simular ventas.
+- [x] Mostrar estados, errores y conversation_id en Dashboard sin afectar voz de navegador.
+- [x] Cubrir aislamiento, validaciones, duplicados y proveedor simulado con pruebas.
+- [x] Actualizar README, roadmap y AGENTS; verificar build y tests sin publicar.
 - [ ] Mantener llamadas salientes bloqueadas hasta asociar un número telefónico al agente en ElevenLabs.
-- [ ] Documentar deuda de lint (393 errores y 6 warnings; 392 de formato y un any) sin reformateo masivo de generados.
+- [x] Documentar deuda de lint (393 errores y 6 warnings; 392 de formato y un any) sin reformateo masivo de generados.
+
+- [ ] Probar una llamada telefónica real tras conectar número y Secrets.
+- [ ] Reducir deuda de lint y revisar acceso a URLs del importador de menú.
