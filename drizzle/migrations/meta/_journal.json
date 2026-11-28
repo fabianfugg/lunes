@@ -43,6 +43,13 @@
       "when": 1795903183755,
       "tag": "0005_verify_signup_business_trigger",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795905000728,
+      "tag": "0006_track_individual_outbound_calls",
+      "breakpoints": true
     }
   ]
 }

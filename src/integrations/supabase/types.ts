@@ -90,6 +90,9 @@ export type Database = {
       }
       drop_targets: {
         Row: {
+          call_consent_at: string | null
+          call_error: string | null
+          call_requested_at: string | null
           call_status: string | null
           conversation_id: string | null
           customer_id: string
@@ -100,6 +103,9 @@ export type Database = {
           sms_status: string | null
         }
         Insert: {
+          call_consent_at?: string | null
+          call_error?: string | null
+          call_requested_at?: string | null
           call_status?: string | null
           conversation_id?: string | null
           customer_id: string
@@ -110,6 +116,9 @@ export type Database = {
           sms_status?: string | null
         }
         Update: {
+          call_consent_at?: string | null
+          call_error?: string | null
+          call_requested_at?: string | null
           call_status?: string | null
           conversation_id?: string | null
           customer_id?: string
