@@ -92,8 +92,8 @@ function PublicOffer() {
 
       {offer.isPending ? (
         <div className="mx-auto max-w-xl px-5 pt-10" aria-busy="true">
-          <div className="h-64 animate-pulse rounded-[28px] bg-muted" />
-          <div className="mt-6 h-40 animate-pulse rounded-[24px] bg-muted" />
+          <div className="h-64 motion-safe:animate-pulse rounded-[28px] bg-muted" />
+          <div className="mt-6 h-40 motion-safe:animate-pulse rounded-[24px] bg-muted" />
         </div>
       ) : offer.isError ? (
         <div className="mx-auto max-w-xl px-5 pt-10">
@@ -127,11 +127,9 @@ function PublicOffer() {
                 className="relative text-[11px] font-semibold uppercase tracking-[0.14em]"
                 style={{ color: "oklch(0.8 0.1 45)" }}
               >
-                Solo esta semana · {offer.data.businessName}
+                La oferta de {offer.data.businessName}
               </p>
-              <h1
-                className="relative mt-4 text-balance font-display text-[2.4rem] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[3.2rem]"
-              >
+              <h1 className="relative mt-4 text-balance font-display text-[2.4rem] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[3.2rem]">
                 {offer.data.title}
               </h1>
               <p
@@ -140,14 +138,20 @@ function PublicOffer() {
               >
                 {offer.data.description}
               </p>
-              <div className="relative mt-8 flex items-end justify-between gap-4 border-t pt-6" style={{ borderColor: "oklch(1 0 0 / 0.12)" }}>
+              <div
+                className="relative mt-8 flex items-end justify-between gap-4 border-t pt-6"
+                style={{ borderColor: "oklch(1 0 0 / 0.12)" }}
+              >
                 <div>
                   <span className="text-[11px]" style={{ color: "oklch(0.75 0.015 80)" }}>
                     Precio de la oferta
                   </span>
                   <p className="mt-1 font-display text-5xl font-extrabold tracking-[-0.03em]">
                     {money(offer.data.price)}
-                    <span className="ml-2 text-sm font-medium" style={{ color: "oklch(0.75 0.015 80)" }}>
+                    <span
+                      className="ml-2 text-sm font-medium"
+                      style={{ color: "oklch(0.75 0.015 80)" }}
+                    >
                       MXN
                     </span>
                   </p>
@@ -156,7 +160,7 @@ function PublicOffer() {
                   className="mb-1 rounded-full px-3 py-1.5 text-[11px] font-bold"
                   style={{ background: "var(--primary)", color: "var(--primary-foreground)" }}
                 >
-                  ✳ Precio especial
+                  ✳ Oferta del negocio
                 </span>
               </div>
             </div>
@@ -273,7 +277,9 @@ function PublicOffer() {
                   <p className="mt-2 font-display text-3xl font-extrabold tracking-tight">
                     {money(receipt.data.total)} <span className="text-sm font-medium">MXN</span>
                   </p>
-                  <p className="mt-1 text-xs text-muted-foreground">Estado: {receipt.data.status}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Estado: {receipt.data.status}
+                  </p>
                   <p className="mt-3 text-xs leading-5 text-muted-foreground">
                     El negocio ya puede ver tu pedido. El pago y la entrega se coordinan con el
                     negocio.
