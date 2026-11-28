@@ -10,7 +10,8 @@ Proyecto del hackathon **SI FOR PYMES** para ayudar a una tienda a convertir cli
 - Recorrido actual: oferta pública compartida manualmente por enlace/QR, conversación por voz o texto y pedido registrado.
 - Telefonía saliente: código previo conservado, oculto en la interfaz y fuera del alcance actual.
 - Aprobar y lanzar solo aprueba la oferta; no envía SMS ni inicia campañas masivas.
-- Pendientes: validación del enlace público en el despliegue y comprobación completa del pago en modo prueba. Telefonía y SMS quedan fuera del recorrido sin presupuesto.
+- Verificado en despliegue: enlace y QR, conversación de visitante, pedido ficticio de $149, recibo y dashboard.
+- Pendiente: comprobación completa del pago en modo prueba. Telefonía y SMS quedan fuera del recorrido sin presupuesto.
 
 ## Arquitectura
 
@@ -48,3 +49,5 @@ El dueño puede crear un enlace y QR desde una oferta aprobada. Comparte el enla
 Los enlaces se firman en el servidor usando una derivación de `AGENT_TOOLS_SECRET`, vencen en siete días y se desactivan cerrando la oferta. Las sesiones de visitante duran 30 minutos y crean clientes nuevos sin historial previo. Hay hasta 30 sesiones de prueba por oferta, reservadas con claves únicas en la base de datos. La voz consume el saldo disponible de ElevenLabs; el enlace y QR no eliminan ese límite. No hay llamadas telefónicas ni integración de Twilio en este recorrido.
 
 El QR se genera dentro de la app. Los recibos requieren su propio token de sesión, no el enlace de la oferta. Para detener conversaciones y enlaces, usar “Cerrar oferta y desactivar enlaces”; generar una oferta nueva para volver a compartir.
+
+Para instalar una copia reproducible del código actual con npm, usar `npm ci` (package-lock.json).

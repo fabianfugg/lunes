@@ -32,5 +32,7 @@
 - [x] Página de cliente sin login, sin datos privados ni acceso al dashboard.
 - [x] Sesión nueva por visitante, recibo privado, vencimiento y cierre de oferta.
 - [x] Ocultar telefonía saliente del recorrido y mantener conversación web.
-- [ ] Validar el recorrido completo de enlace público en el despliegue con un visitante sin sesión.
+- [x] Validar enlace público desplegado: QR, sesión nueva, pedido ficticio de $149, recibo privado y fila Voz web en dashboard.
 - [ ] Revisar saldo de voz de ElevenLabs antes de la demo y grabar respaldo.
+
+- Verificación del 28 de noviembre: 30 pruebas, TypeScript, build y lint de los archivos revisados pasan. Agente actualizado para clientes nuevos y confirmación en página pública.
