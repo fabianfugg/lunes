@@ -38,7 +38,7 @@ export function DropPage() {
         toast.success("¡Tu drop está listo!");
       } else if (data.drop) {
         await launchDropFn({ data: { dropId: data.drop.id } });
-        toast.success("Oferta aprobada. Puedes iniciar una conversación o una llamada individual.");
+        toast.success("Oferta aprobada. Comparte el enlace para conversar con tus clientes.");
       }
       await queryClient.invalidateQueries({ queryKey: lunesQuery.queryKey });
     } catch (e) {
@@ -191,7 +191,7 @@ export function DropPage() {
                     </div>
                     <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
                       <MessageSquare size={12} />
-                      SMS
+                      Mensaje sugerido
                     </span>
                   </div>
                   <p className="message-bubble">{t.message}</p>
@@ -239,10 +239,10 @@ export function DropPage() {
           {closed
             ? "Oferta cerrada"
             : launched
-              ? "Drop lanzado ✓"
+              ? "Oferta aprobada ✓"
               : pending
-                ? "Lanzando…"
-                : "Aprobar y lanzar 🚀"}
+                ? "Aprobando…"
+                : "Aprobar oferta"}
           <ArrowUpRight className="ml-auto" />
         </Button>
         {launched && data.drop && (
@@ -261,7 +261,7 @@ export function DropPage() {
         )}
         <p className="footer-note">
           <ShieldCheck size={13} />
-          Nada se envía sin tu aprobación.
+          Comparte el enlace cuando tu oferta esté lista.
         </p>
       </div>
     </LunesShell>

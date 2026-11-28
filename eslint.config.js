@@ -37,4 +37,10 @@ export default tseslint.config(
     },
   },
   eslintPluginPrettier,
+  {
+    // Lovable owns these generated files. Keep semantic checks; do not force
+    // generator output through a different formatter or edit it by hand.
+    files: ["src/integrations/supabase/**/*.ts", "src/routeTree.gen.ts"],
+    rules: { "prettier/prettier": "off" },
+  },
 );

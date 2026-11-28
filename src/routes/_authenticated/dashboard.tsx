@@ -27,7 +27,7 @@ function DashboardPage() {
   const { data } = useSuspenseQuery(lunesQuery);
   const metrics = weeklyMetrics(data.orders, data.customers, data.targets);
   const kpis = [
-    { label: "Ventas de la semana", value: money(metrics.sales), suffix: "MXN", icon: Banknote },
+    { label: "Valor de pedidos", value: money(metrics.sales), suffix: "MXN", icon: Banknote },
     { label: "Pedidos", value: metrics.orders, suffix: "esta semana", icon: ShoppingBag },
     {
       label: "Clientes que recompraron",
@@ -35,7 +35,12 @@ function DashboardPage() {
       suffix: "esta semana",
       icon: Users,
     },
-    { label: "Llamadas hechas", value: metrics.calls, suffix: "drop actual", icon: Phone },
+    {
+      label: "Conversaciones completadas",
+      value: metrics.calls,
+      suffix: "drop actual",
+      icon: Phone,
+    },
   ];
   return (
     <LunesShell>
@@ -73,7 +78,7 @@ function DashboardPage() {
         ))}
       </div>
       <p className="mb-7 text-xs text-muted-foreground">
-        Datos de demostración · Semana actual, de lunes a domingo.
+        Datos de demostración · Importes de pedidos, no cobros confirmados · Semana actual.
       </p>
       <div className="form-grid">
         <section>
@@ -140,11 +145,11 @@ function DashboardPage() {
                   <div className="mt-3 flex flex-wrap gap-5 text-xs text-muted-foreground">
                     <span className="flex items-center gap-2">
                       <MessageSquare size={14} />
-                      SMS: {t.sms_status ?? "pendiente"}
+                      Envío automático: no disponible
                     </span>
                     <span className="flex items-center gap-2">
                       <Phone size={14} />
-                      Llamada: {callStatusLabel(t.call_status)}
+                      Conversación: {callStatusLabel(t.call_status)}
                     </span>
                   </div>
                   {t.call_error && <p className="mt-3 text-xs text-destructive">{t.call_error}</p>}
