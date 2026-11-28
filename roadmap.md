@@ -1,38 +1,44 @@
-# Lunes
-- [x] Crear las cuatro páginas y el diseño.
-- [x] Guardar negocio, productos y clientes; importar CSV y subir menú.
-- [x] Mostrar drop de demo con acciones vacías.
-- [x] Mostrar indicadores y feed con actualizaciones en vivo.
-- [x] Verificar recorridos, pruebas y guardar cambios.
-- [x] Cada cuenta recibe su propio negocio con copia de demo; La Espiga sin dueño.
-- [x] Acciones del servidor comprueban sesión y propiedad.
-- [x] El agente solo opera con una sesión de demo válida de ese negocio.
-- [x] Diagnosticar logs de registro y login y comprobar el trigger sin crear cuentas.
-- [x] Mostrar errores de acceso específicos sin debilitar controles.
-- [x] Verificar pruebas y compilación sin publicar.
-- [x] Diagnosticar con evidencia el pedido de voz que no llega al dashboard: faltaban herramientas adjuntas.
-- [x] Verificar las herramientas adjuntas en v5 con POST reales protegidos en la URL publicada.
-- [x] Confirmar webhooks, variables de llamada y sincronización sin debilitar RLS; no requieren cambios.
-- [x] Probar de extremo a extremo con una sesión y pedidos ficticios identificados.
-- [x] Confirmar también con la prueba real del usuario: Prueba técnica, combo de $149 y llamada vendida.
-- [x] Ejecutar pruebas y revisar compilación; el usuario controla la publicación.
-- [x] Añadir llamada saliente individual desde Drop con consentimiento y teléfono E.164.
-- [x] Proteger configuración, propiedad y reserva atómica; registrar resultado sin simular ventas.
-- [x] Mostrar estados, errores y conversation_id en Dashboard sin afectar voz de navegador.
-- [x] Cubrir aislamiento, validaciones, duplicados y proveedor simulado con pruebas.
-- [x] Actualizar README, roadmap y AGENTS; verificar build y tests sin publicar.
-- [ ] Mantener llamadas salientes bloqueadas hasta asociar un número telefónico al agente en ElevenLabs.
-- [x] Documentar deuda de lint (393 errores y 6 warnings; 392 de formato y un any) sin reformateo masivo de generados.
+# Lunes · Estado de la entrega
 
-- [ ] Probar una llamada telefónica real tras conectar número y Secrets.
-- [ ] Reducir deuda de lint y revisar acceso a URLs del importador de menú.
+## Recorrido actual sin telefonía
 
-## Recorrido sin telefonía
-- [x] Enlace público firmado de oferta aprobada, QR local y compartir manualmente por WhatsApp.
-- [x] Página de cliente sin login, sin datos privados ni acceso al dashboard.
-- [x] Sesión nueva por visitante, recibo privado, vencimiento y cierre de oferta.
-- [x] Ocultar telefonía saliente del recorrido y mantener conversación web.
-- [x] Validar enlace público desplegado: QR, sesión nueva, pedido ficticio de $149, recibo privado y fila Voz web en dashboard.
-- [ ] Revisar saldo de voz de ElevenLabs antes de la demo y grabar respaldo.
+- [x] App funcional desplegada con inicio de sesión y datos separados por dueño.
+- [x] Catálogo, clientes y oferta semanal revisada por el negocio.
+- [x] Aprobación de oferta sin envíos automáticos.
+- [x] Enlace público firmado, QR generado dentro de la app y compartir manualmente por WhatsApp.
+- [x] Página pública sin cuenta, con sesión nueva por visitante y sin acceso a datos de otros clientes.
+- [x] Conversación web por voz o texto que crea pedido y recibo del visitante.
+- [x] Pedido visible en dashboard con canal Voz web y estado pendiente.
+- [x] Vencimiento de enlaces a siete días, sesión a 30 minutos, máximo de 30 sesiones de prueba por oferta y cierre de oferta para revocar acceso.
+- [x] Prueba desplegada del 28 de noviembre: pedido ficticio de $149 desde enlace público, recibo y dashboard.
+- [x] Saludo del agente adaptado a clientes nuevos; no dirigir al cliente al dashboard privado.
+- [x] Etiquetas de interfaz acordes al recorrido web y diferenciación de pedidos frente a cobros.
 
-- Verificación del 28 de noviembre: 30 pruebas, TypeScript, build y lint de los archivos revisados pasan. Agente actualizado para clientes nuevos y confirmación en página pública.
+## Repo y validación
+
+- [x] Código, dependencias npm y documentación guardados en GitHub.
+- [x] 30 pruebas automatizadas, TypeScript y compilación correctos.
+- [x] Lint sin errores; quedan seis advertencias de Fast Refresh en componentes compartidos.
+- [x] Respetar archivos generados por Lovable: mantener chequeos semánticos y excluir solo su formato de Prettier.
+- [x] Workflow de GitHub Actions para tipos, lint, pruebas y build, sin secretos de producción.
+- [x] Pitch de tres minutos, contenido para cinco diapositivas y respuestas a jueces en docs/PITCH.md.
+- [x] Guía de demo y grabación de respaldo en docs/DEMO.md.
+
+## Antes de presentar
+
+- [ ] Revisar saldo disponible de ElevenLabs y evitar pruebas repetidas innecesarias.
+- [ ] Ensayar el recorrido desde celular y computadora, con nombre ficticio.
+- [ ] Grabar y revisar el video de respaldo con voz y pedido legibles.
+- [ ] Ensayar el pitch tres veces y confirmar el tiempo.
+- [ ] Revisar el resultado del workflow en GitHub tras el push.
+
+## Fuera del alcance actual
+
+Telefonía saliente y SMS: no se utilizarán en esta demo sin presupuesto. El código previo de llamada individual permanece oculto y no se ejecuta automáticamente.
+
+## Después de la demo
+
+- [ ] Validar con una PyME real y catálogo autorizado; medir conversión, tiempo del dueño y recompra sin inventar resultados.
+- [ ] Acordar contacto y entrega: la página pública todavía no solicita teléfono al visitante.
+- [ ] Completar y probar el pago en modo prueba antes de ofrecer cobro integrado.
+- [ ] Revisar el importador de URLs de menú antes de ampliarlo a uso real.
