@@ -116,7 +116,11 @@ Usa solo productos del catálogo; precio atractivo pero realista. Tono del negoc
 
 export const launchDropFn = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { dropId: string }) => d)
+  .inputValidator((d: { dropId: string }) => {
+    if (typeof d?.dropId !== "string" || !/^[0-9a-f-]{36}$/i.test(d.dropId))
+      throw new Error("Drop inválido.");
+    return { dropId: d.dropId };
+  })
   .handler(async ({ data, context }) => {
     const s = await db();
     const business = await firstBusiness(context.userId);
@@ -135,7 +139,15 @@ export const launchDropFn = createServerFn({ method: "POST" })
 /** Crea un cliente de demo (el juez) y regresa las variables para el agente de voz. */
 export const startDemoCallFn = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { dropId: string; name: string; phone?: string }) => d)
+  .inputValidator((d: { dropId: string; name: string; phone?: string }) => {
+    if (typeof d?.dropId !== "string" || !/^[0-9a-f-]{36}$/i.test(d.dropId))
+      throw new Error("Drop inválido.");
+    return {
+      dropId: d.dropId,
+      name: String(d.name ?? "").slice(0, 80),
+      ...(d.phone ? { phone: String(d.phone).slice(0, 30) } : {}),
+    };
+  })
   .handler(async ({ data, context }) => {
     const s = await db();
     const business = await firstBusiness(context.userId);
