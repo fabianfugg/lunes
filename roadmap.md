@@ -42,3 +42,11 @@ Telefonía saliente y SMS: no se utilizarán en esta demo sin presupuesto. El c�
 - [ ] Acordar contacto y entrega: la página pública todavía no solicita teléfono al visitante.
 - [ ] Completar y probar el pago en modo prueba antes de ofrecer cobro integrado.
 - [ ] Revisar el importador de URLs de menú antes de ampliarlo a uso real.
+
+## Diferenciador: protege tu ganancia
+
+- [x] Simulador privado junto a la oferta, con costos capturados por el dueño.
+- [x] Contribución por pedido, margen sobre precio y pedidos para una meta después de gastos extra.
+- [x] Precio mínimo y comparación con descuentos del 10% y 20%, sin cambiar la oferta publicada.
+- [x] Cálculos en centavos con validación y pruebas de límites, pérdidas y redondeos.
+- [x] Ejemplo ficticio explícito; sin guardar costos en el servidor ni compartirlos con visitantes.
